@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elamal Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #140826;
+      --bg-mid: #2c1054;
+      --bg-light: #53218e;
+      --accent: #c084fc;
+      --accent-bright: #e9d5ff;
+      --gold: #f5c451;
+      --glass: rgba(24, 9, 45, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --text-main: #ffffff;
+      --text-muted: #d8c6f3;
+      --danger: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(217, 70, 239, 0.25), transparent 40%),
+        linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-light) 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Hollow white stars pattern overlay */
+    .stars-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpolygon points='30,8 35.8,19.8 48.8,21.7 39.4,30.8 41.6,43.8 30,37.7 18.4,43.8 20.6,30.8 11.2,21.7 24.2,19.8'/%3E%3Cpolygon points='88,64 91.6,71.4 99.8,72.6 93.9,78.3 95.3,86.5 88,82.6 80.7,86.5 82.1,78.3 76.2,72.6 84.4,71.4' transform='scale(0.85)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 60px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .brand-star {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 1.2rem;
+      color: var(--accent-bright);
+    }
+
+    .brand span em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 4px 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      padding: 8px;
+      font-size: 0.95rem;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: transform 0.18s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-lang {
+      background: rgba(233, 213, 255, 0.16);
+      color: var(--accent-bright);
+      border: 1px solid rgba(233, 213, 255, 0.35);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #c084fc);
+      color: #140826;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #f5c451);
+      color: #140826;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+
+    .btn-danger {
+      background: rgba(251, 113, 133, 0.18);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #19092e;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+
+    .cart-badge {
+      background: #7e22ce;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 26px;
+      padding: 38px 32px;
+      border-radius: 26px;
+      background: linear-gradient(120deg, rgba(88, 28, 135, 0.55), rgba(30, 10, 58, 0.8));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hero-text {
+      max-width: 660px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(233, 213, 255, 0.14);
+      border: 1px solid rgba(233, 213, 255, 0.35);
+      color: var(--accent-bright);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 18px;
+    }
+
+    .cat-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .cat-pill.active,
+    .cat-pill:hover {
+      background: #ffffff;
+      color: #19092e;
+      border-color: #ffffff;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(233, 213, 255, 0.45);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 220px;
+      background: rgba(255, 255, 255, 0.05);
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(20, 8, 38, 0.78);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .product-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      letter-spacing: 0.6px;
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .product-title-ar {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+    }
+
+    .product-desc-ar {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .product-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 120;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -430px;
+      width: 410px;
+      max-width: 100vw;
+      height: 100vh;
+      background: #1c0b34;
+      border-left: 1px solid var(--glass-border);
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.28s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    html[dir="rtl"] .cart-drawer {
+      right: auto;
+      left: -430px;
+      border-left: none;
+      border-right: 1px solid var(--glass-border);
+      transition: left 0.28s ease;
+    }
+
+    html[dir="rtl"] .cart-drawer.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .cart-item img {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cart-item-sub {
+      font-size: 0.82rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer-footer {
+      padding: 18px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 5, 28, 0.85);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 2, 14, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #210c3e;
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .close-x {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    /* Image Zoom Lightbox */
+    .zoom-stage {
+      width: 100%;
+      max-height: 62vh;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .zoom-stage img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .zoom-stage img.zoomed {
+      transform: scale(1.85);
+      cursor: zoom-out;
+    }
+
+    /* Forms & Owner Dashboard */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field select option {
+      background: #210c3e;
+      color: #fff;
+    }
+
+    .owner-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .owner-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .order-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #140826;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-pattern"></div>
+
+  <div class="app-wrapper">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="brand" onclick="resetFilters()">
+        <div class="brand-star">☆</div>
+        <span>Elamal <em>Store</em></span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products (English or Arabic)..." oninput="renderProducts()" />
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-lang" id="langToggleBtn" onclick="toggleLanguage()">العربية</button>
+        <button class="btn btn-ghost" id="ownerBtn" onclick="openOwnerAccess()">Owner</button>
+        <button class="btn cart-btn" onclick="toggleCart(true)">
+          <span id="cartBtnLabel">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-tag" id="heroTag">☆ ROYAL PURPLE COLLECTION ☆</div>
+        <h1 id="heroTitle">Welcome to Elamal Store</h1>
+        <p id="heroDesc">Shop Food, Clothes, أطفال, رجالي, نسائي, Bags, and Shoes with instant zoom inspection and fast cart checkout.</p>
+      </div>
+      <div>
+        <button class="btn btn-gold" id="exploreBtn" onclick="document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' })">
+          Explore Products
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Filter -->
+    <div class="categories" id="categoryBar">
+      <button class="cat-pill active" data-cat="All" onclick="selectCategory('All', this)">All</button>
+      <button class="cat-pill" data-cat="Food" onclick="selectCategory('Food', this)">Food</button>
+      <button class="cat-pill" data-cat="Clothes" onclick="selectCategory('Clothes', this)">Clothes</button>
+      <button class="cat-pill" data-cat="أطفال" onclick="selectCategory('أطفال', this)">أطفال</button>
+      <button class="cat-pill" data-cat="رجالي" onclick="selectCategory('رجالي', this)">رجالي</button>
+      <button class="cat-pill" data-cat="نسائي" onclick="selectCategory('نسائي', this)">نسائي</button>
+      <button class="cat-pill" data-cat="Bags" onclick="selectCategory('Bags', this)">Bags</button>
+      <button class="cat-pill" data-cat="Shoes" onclick="selectCategory('Shoes', this)">Shoes</button>
+    </div>
+
+    <!-- Products Grid -->
+    <main class="products-grid" id="productsGrid"></main>
+  </div>
+
+  <!-- Cart Backdrop & Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 id="cartDrawerTitle">Shopping Cart</h3>
+      <button class="close-x" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-line">
+        <span id="cartTotalLabel">Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" id="checkoutOpenBtn" style="width: 100%;" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Zoom Modal -->
+  <div class="modal-overlay" id="zoomModal" onclick="closeOnBackdrop(event, 'zoomModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="zoomTitleAr" style="font-family: 'Cairo', sans-serif;"></h3>
+        <button class="close-x" onclick="closeModal('zoomModal')">✕</button>
+      </div>
+      <div class="zoom-stage">
+        <img id="zoomImg" src="" alt="Zoomed Product" onclick="toggleImageZoom(this)" />
+      </div>
+      <p id="zoomHintText" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
+        Click on the image to toggle Zoom In / Zoom Out
+      </p>
+      <p id="zoomDescAr" style="font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; margin-top: 12px; color: var(--accent-bright);"></p>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+        <strong id="zoomPrice" style="font-size: 1.25rem; color: var(--gold);"></strong>
+        <button class="btn btn-gold" id="zoomAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal" onclick="closeOnBackdrop(event, 'checkoutModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="checkoutTitle">Checkout</h3>
+        <button class="close-x" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <form onsubmit="submitOrder(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label id="custNameLabel">Full Name</label>
+            <input type="text" id="custName" required placeholder="e.g. Gehad Khaled" />
+          </div>
+          <div class="field">
+            <label id="custPhoneLabel">Phone Number</label>
+            <input type="tel" id="custPhone" required placeholder="010..." />
+          </div>
+        </div>
+        <div class="field">
+          <label id="custAddressLabel">Delivery Address</label>
+          <textarea id="custAddress" rows="2" required placeholder="City, Street, Building..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" id="placeOrderBtn" style="width: 100%;">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner PIN Modal -->
+  <div class="modal-overlay" id="ownerPinModal" onclick="closeOnBackdrop(event, 'ownerPinModal')">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-top">
+        <h3 id="ownerAccessTitle">Owner Access</h3>
+        <button class="close-x" onclick="closeModal('ownerPinModal')">✕</button>
+      </div>
+      <p id="ownerAccessDesc" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px;">
+        Enter the private owner PIN to unlock the store dashboard.
+      </p>
+      <form onsubmit="verifyOwnerPin(event)">
+        <div class="field">
+          <label id="ownerPinLabel">Secret PIN</label>
+          <input type="password" id="ownerPinInput" required placeholder="Enter PIN (default: 2026)" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="unlockDashBtn" style="width: 100%;">Unlock Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Dashboard Modal (Only visible after PIN verification) -->
+  <div class="modal-overlay" id="ownerDashboardModal" onclick="closeOnBackdrop(event, 'ownerDashboardModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="ownerDashTitle">☆ Elamal Store — Owner Dashboard</h3>
+        <button class="close-x" onclick="closeModal('ownerDashboardModal')">✕</button>
+      </div>
+
+      <form onsubmit="addProduct(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label id="prodTitleLabel">اسم المنتج (بالعربي)</label>
+            <input type="text" id="prodTitleAr" required placeholder="مثال: حقيبة يد جلد أنيقة" />
+          </div>
+          <div class="field">
+            <label id="prodCatLabel">Category</label>
+            <select id="prodCat">
+              <option value="Food">Food</option>
+              <option value="Clothes">Clothes</option>
+              <option value="أطفال">أطفال</option>
+              <option value="رجالي">رجالي</option>
+              <option value="نسائي">نسائي</option>
+              <option value="Bags">Bags</option>
+              <option value="Shoes">Shoes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="prodPriceLabel">Price ($)</label>
+            <input type="number" step="0.01" min="1" id="prodPrice" required placeholder="45.00" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="prodDescLabel">وصف المنتج (بالعربي)</label>
+          <input type="text" id="prodDescAr" required placeholder="وصف مختصر وجذاب للمنتج..." />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label id="prodImgUrlLabel">Image URL</label>
+            <input type="url" id="prodImgUrl" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label id="prodImgFileLabel">Or Upload Image from Device</label>
+            <input type="file" id="prodImgFile" accept="image/*" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold" id="addProdBtn" style="width: 100%;">+ Add Product to Store</button>
+      </form>
+
+      <div class="owner-section">
+        <h4 id="manageProdTitle" style="margin-bottom: 10px;">Manage Products</h4>
+        <div id="ownerProductList"></div>
+      </div>
+
+      <div class="owner-section">
+        <h4 id="custOrdersTitle" style="margin-bottom: 10px;">Customer Orders</h4>
+        <div id="ownerOrdersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Change this PIN to your own secret code
+    const OWNER_PIN = "2026";
+
+    const TRANSLATIONS = {
+      en: {
+        langBtn: "العربية",
+        searchPlaceholder: "Search products (English or Arabic)...",
+        ownerBtn: "Owner",
+        cartBtn: "Cart",
+        heroTag: "☆ ROYAL PURPLE COLLECTION ☆",
+        heroTitle: "Welcome to Elamal Store",
+        heroDesc: "Shop Food, Clothes, أطفال, رجالي, نسائي, Bags, and Shoes with instant zoom inspection and fast cart checkout.",
+        exploreBtn: "Explore Products",
+        allCat: "All",
+        zoomBadge: "🔍 Click to Zoom",
+        addToCart: "Add to Cart",
+        noProducts: "No matching products found.",
+        cartDrawerTitle: "Shopping Cart",
+        cartEmpty: "Your cart is empty.",
+        cartTotalLabel: "Total",
+        checkoutOpenBtn: "Proceed to Checkout",
+        zoomHintText: "Click on the image to toggle Zoom In / Zoom Out",
+        checkoutTitle: "Checkout",
+        custNameLabel: "Full Name",
+        custPhoneLabel: "Phone Number",
+        custAddressLabel: "Delivery Address",
+        placeOrderBtn: "Place Order",
+        ownerAccessTitle: "Owner Access",
+        ownerAccessDesc: "Enter the private owner PIN to unlock the store dashboard.",
+        ownerPinLabel: "Secret PIN",
+        unlockDashBtn: "Unlock Dashboard",
+        ownerDashTitle: "☆ Elamal Store — Owner Dashboard",
+        prodTitleLabel: "Product Name (Arabic)",
+        prodCatLabel: "Category",
+        prodPriceLabel: "Price ($)",
+        prodDescLabel: "Product Description (Arabic)",
+        prodImgUrlLabel: "Image URL",
+        prodImgFileLabel: "Or Upload Image from Device",
+        addProdBtn: "+ Add Product to Store",
+        manageProdTitle: "Manage Products",
+        deleteBtn: "Delete",
+        custOrdersTitle: "Customer Orders",
+        noOrders: "No customer orders yet.",
+        toastAdded: "Added to cart",
+        toastInvalidPin: "Invalid PIN",
+        toastOrderPlaced: "Order placed successfully!",
+        toastProdAdded: "Product added",
+        toastProdRemoved: "Product removed"
+      },
+      ar: {
+        langBtn: "English",
+        searchPlaceholder: "ابحث عن منتجات...",
+        ownerBtn: "المالك",
+        cartBtn: "السلة",
+        heroTag: "☆ تشكيلة بنفسجية ملكية ☆",
+        heroTitle: "أهلاً بك في Elamal Store",
+        heroDesc: "تسوّق أقسام Food و Clothes و أطفال و رجالي و نسائي و Bags و Shoes مع تكبير فوري للصور وسلة مشتريات سهلة.",
+        exploreBtn: "تصفح المنتجات",
+        allCat: "الكل",
+        zoomBadge: "🔍 اضغط للتكبير",
+        addToCart: "أضف إلى السلة",
+        noProducts: "لا توجد منتجات مطابقة لبحثك.",
+        cartDrawerTitle: "سلة التسوق",
+        cartEmpty: "سلة المشتريات فارغة حالياً.",
+        cartTotalLabel: "الإجمالي",
+        checkoutOpenBtn: "إتمام الطلب",
+        zoomHintText: "اضغط على الصورة للتكبير أو التصغير",
+        checkoutTitle: "إتمام الطلب",
+        custNameLabel: "الاسم بالكامل",
+        custPhoneLabel: "رقم الهاتف",
+        custAddressLabel: "عنوان التوصيل",
+        placeOrderBtn: "تأكيد الطلب",
+        ownerAccessTitle: "دخول المالك",
+        ownerAccessDesc: "أدخل الرقم السري الخاص بالمالك لفتح لوحة التحكم.",
+        ownerPinLabel: "الرقم السري",
+        unlockDashBtn: "فتح لوحة التحكم",
+        ownerDashTitle: "☆ Elamal Store — لوحة تحكم المالك",
+        prodTitleLabel: "اسم المنتج (بالعربي)",
+        prodCatLabel: "القسم",
+        prodPriceLabel: "السعر ($)",
+        prodDescLabel: "وصف المنتج (بالعربي)",
+        prodImgUrlLabel: "رابط الصورة",
+        prodImgFileLabel: "أو ارفع صورة من جهازك",
+        addProdBtn: "+ إضافة منتج للمتجر",
+        manageProdTitle: "إدارة المنتجات",
+        deleteBtn: "حذف",
+        custOrdersTitle: "طلبات العملاء",
+        noOrders: "لا توجد طلبات من العملاء بعد.",
+        toastAdded: "تمت الإضافة إلى السلة",
+        toastInvalidPin: "الرقم السري غير صحيح",
+        toastOrderPlaced: "تم تسجيل طلبك بنجاح!",
+        toastProdAdded: "تمت إضافة المنتج",
+        toastProdRemoved: "تم حذف المنتج"
+      }
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        titleAr: "بوكس شوكولاتة وحلويات فاخرة",
+        descAr: "تشكيلة متنوعة من الشوكولاتة الفاخرة المحشوة بالمكسرات والكراميل.",
+        category: "Food",
+        price: 25.00,
+        image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        titleAr: "طقم ملابس كاجوال قطن ناعم",
+        descAr: "خامة قطنية مريحة وعالية الجودة مناسبة للخروجات اليومية.",
+        category: "Clothes",
+        price: 42.00,
+        image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        titleAr: "طقم أطفال ملون مريح للعب",
+        descAr: "قماش ناعم ولطيف على بشرة الأطفال بتصميم عصري وألوان مبهجة.",
+        category: "أطفال",
+        price: 28.00,
+        image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        titleAr: "جاكيت رجالي كلاسيك أنيق",
+        descAr: "تصميم عصري بقصة مريحة يناسب العمل والمناسبات المسائية.",
+        category: "رجالي",
+        price: 65.00,
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        titleAr: "فستان نسائي شيك بلمسة ملكية",
+        descAr: "تصميم انسيابي أنيق بخامة فاخرة تناسب السهرات والمناسبات.",
+        category: "نسائي",
+        price: 58.00,
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        titleAr: "حقيبة يد جلدية عصرية",
+        descAr: "مساحة داخلية واسعة وتصميم راقٍ يناسب الإطلالات اليومية.",
+        category: "Bags",
+        price: 49.00,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 7,
+        titleAr: "حذاء رياضي خفيف ومريح للمشي",
+        descAr: "نعل مرن ومريح للقدمين بتصميم حديث يناسب جميع الأوقات.",
+        category: "Shoes",
+        price: 52.00,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    let currentLang = localStorage.getItem("elamal_lang") || "en";
+    let products = JSON.parse(localStorage.getItem("elamal_products_v4")) || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem("elamal_cart_v4")) || [];
+    let orders = JSON.parse(localStorage.getItem("elamal_orders_v4")) || [];
+    let activeCategory = "All";
+    let ownerUnlocked = false;
+
+    function t(key) {
+      return TRANSLATIONS[currentLang][key] || TRANSLATIONS.en[key] || key;
+    }
+
+    function saveState() {
+      localStorage.setItem("elamal_lang", currentLang);
+      localStorage.setItem("elamal_products_v4", JSON.stringify(products));
+      localStorage.setItem("elamal_cart_v4", JSON.stringify(cart));
+      localStorage.setItem("elamal_orders_v4", JSON.stringify(orders));
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+      document.getElementById("langToggleBtn").textContent = t("langBtn");
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+      document.getElementById("ownerBtn").textContent = t("ownerBtn");
+      document.getElementById("cartBtnLabel").textContent = t("cartBtn");
+      document.getElementById("heroTag").textContent = t("heroTag");
+      document.getElementById("heroTitle").textContent = t("heroTitle");
+      document.getElementById("heroDesc").textContent = t("heroDesc");
+      document.getElementById("exploreBtn").textContent = t("exploreBtn");
+
+      const allPill = document.querySelector('.cat-pill[data-cat="All"]');
+      if (allPill) allPill.textContent = t("allCat");
+
+      document.getElementById("cartDrawerTitle").textContent = t("cartDrawerTitle");
+      document.getElementById("cartTotalLabel").textContent = t("cartTotalLabel");
+      document.getElementById("checkoutOpenBtn").textContent = t("checkoutOpenBtn");
+      document.getElementById("zoomHintText").textContent = t("zoomHintText");
+      document.getElementById("zoomAddBtn").textContent = t("addToCart");
+      document.getElementById("checkoutTitle").textContent = t("checkoutTitle");
+      document.getElementById("custNameLabel").textContent = t("custNameLabel");
+      document.getElementById("custPhoneLabel").textContent = t("custPhoneLabel");
+      document.getElementById("custAddressLabel").textContent = t("custAddressLabel");
+      document.getElementById("placeOrderBtn").textContent = t("placeOrderBtn");
+      document.getElementById("ownerAccessTitle").textContent = t("ownerAccessTitle");
+      document.getElementById("ownerAccessDesc").textContent = t("ownerAccessDesc");
+      document.getElementById("ownerPinLabel").textContent = t("ownerPinLabel");
+      document.getElementById("unlockDashBtn").textContent = t("unlockDashBtn");
+      document.getElementById("ownerDashTitle").textContent = t("ownerDashTitle");
+      document.getElementById("prodTitleLabel").textContent = t("prodTitleLabel");
+      document.getElementById("prodCatLabel").textContent = t("prodCatLabel");
+      document.getElementById("prodPriceLabel").textContent = t("prodPriceLabel");
+      document.getElementById("prodDescLabel").textContent = t("prodDescLabel");
+      document.getElementById("prodImgUrlLabel").textContent = t("prodImgUrlLabel");
+      document.getElementById("prodImgFileLabel").textContent = t("prodImgFileLabel");
+      document.getElementById("addProdBtn").textContent = t("addProdBtn");
+      document.getElementById("manageProdTitle").textContent = t("manageProdTitle");
+      document.getElementById("custOrdersTitle").textContent = t("custOrdersTitle");
+
+      renderProducts();
+      renderCart();
+      if (ownerUnlocked) renderOwnerLists();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      saveState();
+      applyLanguage();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function selectCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".cat-pill").forEach((el, idx) => {
+        el.classList.toggle("active", idx === 0);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchText =
+          p.titleAr.toLowerCase().includes(q) ||
+          p.descAr.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">${t("noProducts")}</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card">
+          <div class="product-img-wrap" onclick="openZoomModal(${p.id})">
+            <img src="${p.image}" alt="${p.titleAr}" />
+            <span class="zoom-hint">${t("zoomBadge")}</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-cat">${p.category}</div>
+              <h3 class="product-title-ar">${p.titleAr}</h3>
+              <p class="product-desc-ar">${p.descAr}</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$${Number(p.price).toFixed(2)}</span>
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">${t("addToCart")}</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openZoomModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const imgEl = document.getElementById("zoomImg");
+      imgEl.classList.remove("zoomed");
+      imgEl.src = p.image;
+      document.getElementById("zoomTitleAr").textContent = p.titleAr;
+      document.getElementById("zoomDescAr").textContent = p.descAr;
+      document.getElementById("zoomPrice").textContent = `$${Number(p.price).toFixed(2)}`;
+      document.getElementById("zoomAddBtn").onclick = () => {
+        addToCart(p.id);
+        closeModal("zoomModal");
+      };
+      document.getElementById("zoomModal").classList.add("open");
+    }
+
+    function toggleImageZoom(imgEl) {
+      imgEl.classList.toggle("zoomed");
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      saveState();
+      renderCart();
+      showToast(t("toastAdded"));
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      saveState();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const badge = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = count;
+
+      if (!cart.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 30px;">${t("cartEmpty")}</p>`;
+        totalEl.textContent = "$0.00";
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map(item => {
+        const p = products.find(pr => pr.id === item.id);
+        if (!p) return "";
+        total += p.price * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${p.image}" alt="${p.titleAr}" />
+            <div class="cart-item-info">
+              <div class="cart-item-title">${p.titleAr}</div>
+              <div class="cart-item-sub">$${(p.price * item.qty).toFixed(2)}</div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      document.getElementById("cartBackdrop").classList.toggle("open", open);
+    }
+
+    function openCheckout() {
+      if (!cart.length) {
+        showToast(t("cartEmpty"));
+        return;
+      }
+      toggleCart(false);
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+
+      const total = cart.reduce((sum, item) => {
+        const p = products.find(pr => pr.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+
+      orders.unshift({
+        id: "ORD-" + Math.floor(100000 + Math.random() * 900000),
+        name,
+        phone,
+        address,
+        total: total.toFixed(2),
+        date: new Date().toLocaleString()
+      });
+
+      cart = [];
+      saveState();
+      renderCart();
+      closeModal("checkoutModal");
+      e.target.reset();
+      showToast(t("toastOrderPlaced"));
+    }
+
+    /* Owner Section */
+    function openOwnerAccess() {
+      if (ownerUnlocked) {
+        openOwnerDashboard();
+      } else {
+        document.getElementById("ownerPinInput").value = "";
+        document.getElementById("ownerPinModal").classList.add("open");
+      }
+    }
+
+    function verifyOwnerPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById("ownerPinInput").value.trim();
+      if (pin === OWNER_PIN) {
+        ownerUnlocked = true;
+        closeModal("ownerPinModal");
+        openOwnerDashboard();
+      } else {
+        showToast(t("toastInvalidPin"));
+      }
+    }
+
+    function openOwnerDashboard() {
+      renderOwnerLists();
+      document.getElementById("ownerDashboardModal").classList.add("open");
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addProduct(e) {
+      e.preventDefault();
+      const titleAr = document.getElementById("prodTitleAr").value.trim();
+      const category = document.getElementById("prodCat").value;
+      const price = parseFloat(document.getElementById("prodPrice").value);
+      const descAr = document.getElementById("prodDescAr").value.trim();
+      const urlInput = document.getElementById("prodImgUrl").value.trim();
+      const fileInput = document.getElementById("prodImgFile").files[0];
+
+      let image = urlInput || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80";
+      if (fileInput) {
+        image = await readFileAsDataUrl(fileInput);
+      }
+
+      products.unshift({
+        id: Date.now(),
+        titleAr,
+        descAr,
+        category,
+        price,
+        image
+      });
+
+      saveState();
+      renderProducts();
+      renderOwnerLists();
+      e.target.reset();
+      showToast(t("toastProdAdded"));
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      saveState();
+      renderProducts();
+      renderCart();
+      renderOwnerLists();
+      showToast(t("toastProdRemoved"));
+    }
+
+    function renderOwnerLists() {
+      const prodList = document.getElementById("ownerProductList");
+      prodList.innerHTML = products.map(p => `
+        <div class="owner-list-item">
+          <span style="font-family: 'Cairo', sans-serif;">${p.titleAr} (${p.category}) — <strong>$${Number(p.price).toFixed(2)}</strong></span>
+          <button class="btn btn-danger" onclick="deleteProduct(${p.id})">${t("deleteBtn")}</button>
+        </div>
+      `).join("");
+
+      const ordList = document.getElementById("ownerOrdersList");
+      if (!orders.length) {
+        ordList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.88rem;">${t("noOrders")}</p>`;
+        return;
+      }
+
+      ordList.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <div><strong>${o.id}</strong> — $${o.total} (${o.date})</div>
+          <div>${o.name} | ${o.phone}</div>
+          <div style="color: var(--text-muted);">${o.address}</div>
+        </div>
+      `).join("");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    applyLanguage();
+  </script>
+</body>
+</html>
